@@ -49,7 +49,7 @@ function [xr, iter, valoresxr, erros] = metodoBisseccao(xl, xu, tol, imax)
 
       %Exibicao das 5 primeiras iteracoes apenas para conferencia do relatorio
       if iter <= 5
-         fprintf("Iteracao %d: xr = %.6f\n", iter, xr);
+         fprintf("Iteracao %d - xr = %.6f\n", iter, xr);
       endif
 
       if xr ~= 0
@@ -104,7 +104,7 @@ function grafico_animado(valoresxr, xl, xu)
     plot(x, y);
     hold('on');
 
-    plot(valoresxr(i), funcao(valoresxr(i)), 'o');
+  plot(valoresxr(i), funcao(valoresxr(i)), 'o');
 
   xlabel('x');
   ylabel('f(x)');
@@ -115,6 +115,7 @@ function grafico_animado(valoresxr, xl, xu)
   legend('Aproximacao atual da raiz');
   hold('off');
   pause(0.5);
+
   endfor
 endfunction
 

@@ -60,15 +60,15 @@ function [xr, iter, valoresxr, erros] = metodoBisseccao(xl, xu, tol, imax)
         erros(iter - 1) = ea;
       endif
 
-        test = funcao(xl)*funcao(xr);
+      test = funcao(xl)*funcao(xr);
 
-        if test < 0
-          xu = xr;
-        elseif test > 0
+      if test < 0
+        xu = xr;
+      elseif test > 0
             xl = xr;
-        else
+      else
             ea = 0;
-        endif
+      endif
     endwhile
 endfunction
 
@@ -106,16 +106,16 @@ function grafico_animado(valoresxr, xl, xu)
 
     plot(valoresxr(i), funcao(valoresxr(i)), 'o');
 
-    xlabel('x');
-    ylabel('f(x)');
-    grid('on');
-    set(gca, 'fontsize', 14);
-    xlim([xl xu]);
-    title('Convergencia animada - Metodo da Bisseccao');
-    legend('Aproximacao atual da raiz');
-    hold('off');
-    pause(0.5);
-    endfor
+  xlabel('x');
+  ylabel('f(x)');
+  grid('on');
+  set(gca, 'fontsize', 14);
+  xlim([xl xu]);
+  title('Convergencia animada - Metodo da Bisseccao');
+  legend('Aproximacao atual da raiz');
+  hold('off');
+  pause(0.5);
+  endfor
 endfunction
 
 lista1_03();

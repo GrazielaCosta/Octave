@@ -7,23 +7,28 @@ function lista1_03()
     tol = 1e-5;
     imax = 1000;
 
-    xr = metodoBisseccao(xl, xu, tol, imax);
-    fprintf("Raiz aproximada: %.6f\n", xr);
+    [xr, iter] = metodoBisseccao(xl, xu, tol, imax);
+    fprintf("Raiz aproximada: %.6f\n", xr)
+    fprintf("Quantidade de iteracoes: %d\n", iter)
 endfunction
 
 function y = funcao(x)
     y = x^3 - 2*x^2 + x - 0.275;
 endfunction
 
-function xr = metodoBisseccao(xl, xu, tol, imax)
-    inter = 0;
+function [xr, iter] = metodoBisseccao(xl, xu, tol, imax)
+    iter = 0;
     ea = 100;
     xr = 0;
-
-    while ea > tol && inter < imax
+  fprintf("\nPrimeiras 5 iteracoes:\n");
+    while ea > tol && iter < imax
       xrold = xr;
       xr = (xl + xu) / 2;
-      inter = inter + 1;
+      iter = iter + 1;
+
+      if iter <= 5
+      fprintf("Iteracao %d: xr = %.6f\n", iter, xr);
+      endif
 
     if xr ~= 0
       ea = abs((xr - xrold) / xr) * 100;
@@ -38,3 +43,4 @@ function xr = metodoBisseccao(xl, xu, tol, imax)
       endif
     endwhile
 endfunction
+lista1_03();

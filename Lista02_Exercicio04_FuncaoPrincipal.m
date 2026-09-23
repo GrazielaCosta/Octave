@@ -20,7 +20,7 @@ function Lista02_Exercicio04_FuncaoPrincipal()
   fprintf("Quantidade de iteracoes: %d\n", iter);
 
   grafico_animado(valoresxr);
-  grafico_convergencia(erros);
+  %grafico_convergencia(erros);
 
 endfunction
 
@@ -30,7 +30,7 @@ endfunction
 % =====================================================
 
 function y = funcao(x)
-  y = 16*x*sin(x/10) - (37/2)
+  y = 16*x*sin(x/10) - (37/2);
 endfunction
 
 % =====================================================
@@ -67,6 +67,42 @@ function [xr, iter, valoresxr, erros] = metodoNewtonRaphson(x0, tol, imax)
       break;
     endif
   endwhile
+endfunction
+
+% ======================================================
+% Grafico animado
+% ======================================================
+
+function grafico_animado(valoresxr);
+  x = linspace(2.5, 4.2, 300);
+  y = zeros(size(x));
+
+  for k = 1:length(x)
+    y(k) =  funcao(x(k));
+  endfor
+
+  for i = 1:length(valoresxr)
+    figure(1);
+    clf;
+    plot(x, y, 'linewidth', 2);
+    hold('on');
+
+    plot(valoresxr(i), funcao(valoresxr(i)), 'o', ...
+      'markerfacecolor', [1 0 0], 'markersize', 8);
+
+      xlabel('x');
+      ylabel('f(x)');
+      grid('on');
+      set(gca, 'fontsize', 14);
+      xlim([2.5 4.2]);
+
+      title(sprintf('Grafico animado - f(x) = 16xsin(x/10) - (37/2) | Iteracao %d de %d', ...
+          i, length(valoresxr)));
+
+          legend('f(x)', 'Estimativa da raiz', 'location', 'northwest');
+          hold('off');
+          pause(1.0);
+  endfor
 endfunction
 
 Lista02_Exercicio04_FuncaoPrincipal();

@@ -1,24 +1,24 @@
 clc;
 clear;
+% Codigo modularizado, porem em um unico arquivo.
 
 %==================================================
 % Funcao Principal: Define os dados do exercicio
 % chama o Metodo da Bisseccao e os dois graficos.
 %==================================================
-function lista1_03()
+function Lista01_Exercicio03_FuncaoPrincipal()
     xl = 1.0;
     xu = 1.5;
     tol = 1e-5;
     imax = 1000;
 
     fprintf("Metodo da Bisseccao - Lista 01 - Exercicio 03\n");
-    fprintf("Primeiras 5 iteracoes:\n");
 
     [xr, iter, valoresxr, erros] = metodoBisseccao(xl, xu, tol, imax);
     grafico_animado(valoresxr, xl, xu);
     grafico_convergencia(erros);
 
-    fprintf("\nRaiz aproximada: %.6f\n", xr)
+    fprintf("Raiz aproximada: %.6f\n", xr)
     fprintf("Quantidade de iteracoes: %d\n", iter)
 endfunction
 
@@ -47,11 +47,6 @@ function [xr, iter, valoresxr, erros] = metodoBisseccao(xl, xu, tol, imax)
         iter = iter + 1;
         valoresxr(iter) = xr;
 
-      %Exibicao das 5 primeiras iteracoes apenas para conferencia do relatorio
-      if iter <= 5
-         fprintf("Iteracao %d - xr = %.6f\n", iter, xr);
-      endif
-
       if xr ~= 0
          ea = abs((xr - xrold) / xr) * 100;
       endif
@@ -73,23 +68,8 @@ function [xr, iter, valoresxr, erros] = metodoBisseccao(xl, xu, tol, imax)
 endfunction
 
 %==================================================
-% Graficos de convergencia(erros) e de convergencia
-% animado.
+% Grafico animado
 %==================================================
-function grafico_convergencia(erros)
-  figure(2);
-  clf;
-
-  semilogy(2:length(erros)+1, erros, '-o');
-  xlabel('Iteracao');
-  ylabel('Erro (%)');
-  grid('on');
-  set(gca, 'fontsize', 14);
-  title('Convergencia (erros) - Metodo da Bisseccao');
-  hold('off');
-
-endfunction
-
 function grafico_animado(valoresxr, xl, xu)
   x = linspace(xl, xu, 300);
   y = zeros(size(x));
@@ -101,22 +81,39 @@ function grafico_animado(valoresxr, xl, xu)
   for i = 1:length(valoresxr)
     figure(1);
     clf;
-    plot(x, y);
+    plot(x, y, 'linewidth', 2);
     hold('on');
 
-  plot(valoresxr(i), funcao(valoresxr(i)), 'o');
+  plot(valoresxr(i), funcao(valoresxr(i)), 'o', 'markerfacecolor', [1 0 0], 'markersize', 8);
 
   xlabel('x');
   ylabel('f(x)');
   grid('on');
   set(gca, 'fontsize', 14);
   xlim([xl xu]);
-  title('Convergencia animada - Metodo da Bisseccao');
-  legend('Aproximacao atual da raiz');
+  title(sprintf('Grafico animado - f(x) = x^3 - 2x^2 + x - 0.275 | Iteracao %d de %d', i, length(valoresxr)));
+  legend('f(x)', 'Estimativa da raiz', 'location', 'northwest');
   hold('off');
   pause(0.5);
 
   endfor
 endfunction
 
-lista1_03();
+%==================================================
+% Grafico de convergencia
+%==================================================
+function grafico_convergencia(erros)
+  figure(2);
+  clf;
+
+  semilogy(2:length(erros)+1, erros, '-o','linewidth', 2, 'color', [0 0 1], 'markerfacecolor', [1 0 0], 'markeredgecolor', [1 0 0], 'markersize', 7);
+  xlabel('Iteracao');
+  ylabel('Erro relativo aproximado(%)');
+  grid('on');
+  set(gca, 'fontsize', 14);
+  title('Grafico de convergencia - Metodo da Bisseccao');
+  hold('off');
+
+endfunction
+
+Lista01_Exercicio03_FuncaoPrincipal();

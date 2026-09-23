@@ -20,7 +20,7 @@ function Lista02_Exercicio04_FuncaoPrincipal()
   fprintf("Quantidade de iteracoes: %d\n", iter);
 
   grafico_animado(valoresxr);
-  %grafico_convergencia(erros);
+  grafico_convergencia(erros);
 
 endfunction
 
@@ -84,7 +84,7 @@ function grafico_animado(valoresxr);
   for i = 1:length(valoresxr)
     figure(1);
     clf;
-    plot(x, y, 'linewidth', 2);
+    plot(x, y, 'linewidth', 2, 'color', [0 0 0]);
     hold('on');
 
     plot(valoresxr(i), funcao(valoresxr(i)), 'o', ...
@@ -103,6 +103,28 @@ function grafico_animado(valoresxr);
           hold('off');
           pause(1.0);
   endfor
+endfunction
+
+% ======================================================
+% Grafico de convergencia
+% ======================================================
+
+function grafico_convergencia(erros)
+  figure(2);
+  clf;
+
+  semilogy(1:length(erros), erros, '-o', ...
+    'linewidth', 2, 'color', [0 0 0], ...
+    'markerfacecolor', [1 0 0], ...
+    'markeredgecolor', [1 0 0], ...
+    'markersize', 7);
+
+    xlabel('Iteracao');
+    ylabel('Diferenca entre aproximacoes');
+    grid('on');
+    set(gca, 'fontsize', 14);
+    title('Grafico de convergencia - Metodo de Newton-Raphson');
+    hold('off');
 endfunction
 
 Lista02_Exercicio04_FuncaoPrincipal();

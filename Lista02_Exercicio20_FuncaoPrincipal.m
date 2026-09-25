@@ -20,8 +20,8 @@ function Lista02_Exercicio20_FuncaoPrincipal()
   fprintf("Raiz aproximada: %.6f\n", xr);
   fprintf("Quantidade de iteracoes: %d\n", iter);
 
-  grafico_animado(xr);
-  grafico_convergencia(valoresxr, erros);
+  grafico_animado(valoresxr);
+  grafico_convergencia(erros);
 
 endfunction
 
@@ -31,7 +31,7 @@ endfunction
 % =====================================================
 
 function y = funcao(x)
-  y = 16*x*sin(x/10) - (37/2);
+  y = 16.*x.*sin(x./10) - (37/2);
 endfunction
 
 % ======================================================
@@ -58,7 +58,68 @@ function [xr, iter, valoresxr, erros] = metodoDaSecante(xmenos1, x0, tol, imax)
 
     xmenos1 = x0;
     x0 = xr;
-  end
-
+    end
 endfunction
+
+% ======================================================
+% Grafico animado
+% ======================================================
+
+function grafico_animado(valoresxr)
+
+  x = linspace(2.5, 4.2, 300);
+  y = funcao(x);
+
+  for k = 1:length(x);
+    y(k) = funcao(x(k));
+  endfor
+
+  for i = 1:length(valoresxr)
+    figure(1);
+    clf;
+
+    plot(x, y, 'linewidth', 2, 'color', [0 0 0]);
+    hold('on');
+
+    plot(valoresxr(i), funcao(valoresxr(i)), 'o', ...
+      'markerfacecolor', [1 0 0], 'markersize', 8);
+
+    xlabel('x');
+    ylabel('f(x)');
+    grid('on');
+    set(gca, 'fontsize', 14);
+    xlim([2.5 4.2]);
+
+    title(sprintf('Grafico animado - f(x) = 16xsin(x/10) - (37/2) | Iteracao %d de %d', ...
+        i, length(valoresxr)));
+
+    legend('f(x)', 'Estimativa da raiz', 'location', 'northwest');
+
+    hold('off');
+    pause(1.0);
+  endfor
+endfunction
+
+% ======================================================
+% Grafico de convergencia
+% ======================================================
+
+function grafico_convergencia(erros)
+  figure(2);
+  clf;
+
+  semilogy(1:length(erros), erros, '-o', ...
+    'linewidth', 2, 'color', [0 0 0], ...
+    'markerfacecolor', [1 0 0], ...
+    'markeredgecolor', [1 0 0], ...
+    'markersize', 7);
+
+    xlabel('Iteracao');
+    ylabel('Diferenca entre aproximacoes');
+    grid('on');
+    set(gca, 'fontsize', 14);
+    title('Grafico de convergencia - Metodo da Secante');
+    hold('off');
+endfunction
+
 Lista02_Exercicio20_FuncaoPrincipal();

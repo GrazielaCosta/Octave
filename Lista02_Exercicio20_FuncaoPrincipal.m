@@ -90,7 +90,7 @@ function grafico_animado(valoresxr)
     set(gca, 'fontsize', 14);
     xlim([2.5 4.2]);
 
-    title(sprintf('Grafico animado - f(x) = 16xsin(x/10) - (37/2) | Iteracao %d de %d', ...
+    title(sprintf('Gráfico animado - f(x) = 16xsin(x/10) - (37/2)\n Método da Secante | Iteração %d de %d', ...
         i, length(valoresxr)));
 
     legend('f(x)', 'Estimativa da raiz', 'location', 'northwest');
@@ -114,11 +114,11 @@ function grafico_convergencia(erros)
     'markeredgecolor', [1 0 0], ...
     'markersize', 7);
 
-    xlabel('Iteracao');
-    ylabel('Diferenca entre aproximacoes');
+    xlabel('Iteração');
+    ylabel('Diferença entre aproximações');
     grid('on');
     set(gca, 'fontsize', 14);
-    title('Grafico de convergencia - Metodo da Secante');
+    title('Gráfico de convergência - Método da Secante');
     hold('off');
 endfunction
 

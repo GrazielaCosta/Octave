@@ -24,13 +24,16 @@ A = [1    6    3    -3     2;
 
      [matrizA_Pivotada, matrizA_Final, solucao] = metodoEliminacaoGaussiana(A);
 
-     disp("Matriz A apos o pivotamento:\n ");
+     disp("Matriz A aumentada: \n");
+     disp(A);
+
+     disp("\nMatriz A apos o pivotamento:\n ");
      disp(matrizA_Pivotada);
 
-     disp("Matriz A apos execucao do metodo direto da Eliminacao Gaussiana:\n");
+     disp("\nMatriz A apos execucao do metodo direto da Eliminacao Gaussiana:\n");
      disp(matrizA_Final);
 
-     disp("Solucao do sistema:\n ");
+     disp("\nSolucao do sistema:\n ");
      disp(solucao);
 endfunction
 

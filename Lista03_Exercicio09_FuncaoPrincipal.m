@@ -35,4 +35,48 @@ A = [1    6    3    -3     2;
 
      disp("\nSolucao do sistema:\n ");
      disp(solucao);
+
 endfunction
+
+% =====================================================
+% Funcao auxiliar: Metodo de Gauss-Jordan
+% =====================================================
+
+function [matrizA_Pivotada, matrizA_Final, solucao] = metodoGaussJordan(A)
+
+    [n, m] = size(A);
+
+% =====================================================
+% Pivotamento parcial da matriz aumentada
+% =====================================================
+
+  for i = 1:n-1
+    [~, idx] = max(abs(A(i:n, i)));
+    idx = idx + i - 1;
+    if idx != i
+      A([i, idx], :) = A([idx, i], :);
+    endif
+  endfor
+
+  matrizA_Pivotada = A;
+
+% =====================================================
+% Metodo direto de Gauss-Jordan
+% =====================================================
+
+  for i = 1:n
+    A(i, :) = A(i, :) / A(i, i);
+    for idx = 1:n
+      if idx != i
+        fator = A(idx, i);
+        A(idx, :) = A(idx, :) - fator * A(i, :);
+      endif
+    endfor
+  endfor
+
+  matrizA_Final = A;
+
+  solucao = A(:, m);
+endfunction
+
+Lista03_Exercicio09_FuncaoPrincipal();

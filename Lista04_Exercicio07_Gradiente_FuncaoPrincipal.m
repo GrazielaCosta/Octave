@@ -65,7 +65,7 @@ function resultado = funcaoObjetivo(x)
 endfunction
 
 % =====================================================
-% Funcao auxiliar: Metodo do Gradiente
+% Metodo do Gradiente
 % =====================================================
 
 function [pontoFinal, iteracoes, historico, diferencas] = ...

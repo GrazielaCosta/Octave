@@ -8,7 +8,7 @@ clear;
 % e chama o metodo do Gradiente.
 % =====================================================
 
-function Lista04_Exercicio07_FuncaoPrincipal()
+function Lista04_Exercicio07_Gradiente_FuncaoPrincipal()
   x0 = [2; -3];
   tol = 1e-3;
   imax = 1000;
@@ -126,4 +126,4 @@ function graficoConvergencia(diferencas)
   grid on;
 endfunction
 
-Lista04_Exercicio07_FuncaoPrincipal();
+Lista04_Exercicio07_Gradiente_FuncaoPrincipal();

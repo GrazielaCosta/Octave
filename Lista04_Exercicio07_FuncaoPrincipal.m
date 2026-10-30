@@ -46,7 +46,7 @@ function Lista04_Exercicio07_FuncaoPrincipal()
   [pontoFinal, iteracoes, historico, diferencas] = ...
     metodoGradiente(x0, alpha, tol, imax);
 
-    fprintf("\nResultado do Metodo do Gradiente: \n");
+    fprintf("\nResultado do Metodo do Gradiente: \n\n");
     fprintf("Alpha utilizado: %.6f\n", alpha);
     fprintf("Ponto otimo calculado: (%.6f, %.6f)\n", ...
             pontoFinal(1), pontoFinal(2));
@@ -116,10 +116,13 @@ function graficoConvergencia(diferencas)
 
   semilogy(1:length(diferencas), diferencas, "-o");
 
-  xlabel("Numero de iteracoes");
-  ylabel("Diferenca entre os pontos");
-  title("Convergencia do Metodo do Gradiente");
+  xlabel("Numero de iteracoes", "FontSize", 13);
+  ylabel("Diferenca entre os pontos", "FontSize", 13);
+  title({"Convergencia do Metodo do Gradiente", ...
+           "f(x1,x2) = 0.26(x1^2 + x2^2) - 0.48x1x2"}, ...
+           "FontSize", 15);
 
+  set(gca, "FontSize", 15);
   grid on;
 endfunction
 

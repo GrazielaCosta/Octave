@@ -21,10 +21,10 @@ function Lista04_Exercicio07_FuncaoPrincipal()
   valoresAlpha = [1.80, 1.805, 1.81, 1.815, 1.82];
   #valoresAlpha = [1.90, 1.92, 1.923, 1.925, 1.93];
 
-  disp("Metodo do Gradiente");
-  disp("Testes de valores de alpha: ");
+  disp("Metodo do Gradiente\n");
+  disp("                    Testes de valores de alpha: ");
 
-  fprintf("\nAlpha    Iteracoes     x1        x2      f(x)\n");
+  fprintf("\n  Alpha  |  Iteracoes  |     x1      |      x2     |     f(x)\n");
 
   for i = 1:length(valoresAlpha)
     alpha = valoresAlpha(i);
@@ -32,7 +32,7 @@ function Lista04_Exercicio07_FuncaoPrincipal()
     [pontoFinal, iteracoes, historico, diferencas] = ...
     metodoGradiente(x0, alpha, tol, imax);
 
-    fprintf("%8.4f %10d %12.6f %12.6f %12.6f\n", ...
+    fprintf("%8.4f %10d    %12.6f %12.6f  %12.6f\n", ...
         alpha, iteracoes, pontoFinal(1), ...
         pontoFinal(2), funcaoObjetivo(pontoFinal));
   endfor
@@ -54,7 +54,7 @@ function Lista04_Exercicio07_FuncaoPrincipal()
     fprintf("Numero de iteracoes: %d\n", iteracoes);
 
     graficoConvergencia(diferencas);
-end
+endfunction
 
 % =====================================================
 % Funcao auxiliar: Funcao objetivo do exercicio

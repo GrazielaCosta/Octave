@@ -16,25 +16,14 @@ function Lista04_Exercicio07_Newton_FuncaoPrincipal()
   [pontoFinal, iteracoes, historico, diferencas] = ...
    metodoNewton(pontoInicial, alpha, tol, imax);
 
-   fprintf("\nResultado do Metodo de Newton:\n\n");
-   fprintf("Ponto final: (%.6f, %.6f)\n", ...
-            pontoFinal(1), pontoFinal(2));
-   fprintf("Numero de iteracoes:  %d\n", iteracoes);
-   fprintf("\nCinco primeira iteracoes do método:\n");
-   fprintf("\nIteracao | Ponto anterior | Ponto atual | Diferenca\n");
+  fprintf("Resultado do Metodo de Newton:\n\n");
+  fprintf("Alpha utilizado: %.6f\n", alpha);
+  fprintf("Ponto otimo calculado: (%.6f, %.6f)\n", ...
+        pontoFinal(1), pontoFinal(2));
+  fprintf("Valor da funcao: %.6f\n", funcaoObjetivo(pontoFinal));
+  fprintf("Numero de iteracoes: %d\n", iteracoes);
 
    quantidade = min(5, iteracoes);
-    for i = 1:quantidade
-
-        pontoAnterior = historico(:, i);
-        pontoAtual = historico(:, i+1);
-        diferenca = diferencas(i);
-
-        fprintf("%d | (%.6f, %.6f) | (%.6f, %.6f) | %.6f\n", ...
-                i, pontoAnterior(1), pontoAnterior(2), ...
-                pontoAtual(1), pontoAtual(2), diferenca);
-
-    endfor
 
     graficoConvergencia(diferencas);
 endfunction

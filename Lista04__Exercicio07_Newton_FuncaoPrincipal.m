@@ -75,7 +75,7 @@ function [ponto, iteracoes, historico, diferencas] = ...
                    0.52*ponto(2) - 0.48*ponto(1)];
 
       #Calculo da direcao
-      direcao = H / gradiente;
+      direcao = H \ gradiente;
 
       #Atualizacao do ponto
       novoPonto = ponto - alpha * direcao;
